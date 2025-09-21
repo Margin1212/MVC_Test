@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2 style="margin:0">{{ job.title }}</h2>
+  <div style="opacity:.8">บริษัท: {{ company.name if company else job.company_id }} • ประเภท: {{ 'สหกิจศึกษา' if job.job_type=='internship' else 'งานปกติ' }}</div>
+  <p style="margin-top:8px">{{ job.description }}</p>
+  <p style="font-size:12px;opacity:.8">รับสมัครถึง {{ job.deadline }}</p>
+</div>
+
+<div class="card">
+  <h3>สมัครงาน</h3>
+  {% if not user %}
+    <p style="opacity:.8">ยังไม่ได้ล็อกอิน คุณสามารถกรอก Candidate ID ตรง ๆ หรือล็อกอินเพื่อเติมอัตโนมัติ</p>
+  {% endif %}
+  <form method="post" action="{{ url_for('apply', job_id=job.job_id) }}" onsubmit="attachClientTime(this)">
+    {% if user and user.role=='student' %}
+      <p>จะใช้โปรไฟล์ผู้สมัครที่เชื่อมกับผู้ใช้: <strong>{{ user.candidate_id }}</strong></p>
+    {% else %}
+      <div>
+        <label>Candidate ID (8 digits)</label>
+        <input name="candidate_id" pattern="[1-9][0-9]{7}" required>
+      </div>
+    {% endif %}
+    <button class="btn btn-primary" type="submit">ยืนยันการสมัคร</button>
+  </form>
+  <p style="font-size:12px;opacity:.7;margin-top:6px;">หมายเหตุ: ระบบจะตรวจสถานะของผู้สมัครให้ตรงกับประเภทงาน (สหกิจศึกษา = กำลังศึกษา, งานปกติ = จบแล้ว) และตรวจสอบอีเมล</p>
+</div>
+{% endblock %}

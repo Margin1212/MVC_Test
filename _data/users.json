@@ -1,0 +1,25 @@
+[
+  {
+    "username": "admin",
+    "password": "admin123",
+    "role": "admin"
+  },
+  {
+    "username": "anan",
+    "password": "pass",
+    "role": "student",
+    "candidate_id": "40000001"
+  },
+  {
+    "username": "boon",
+    "password": "pass",
+    "role": "student",
+    "candidate_id": "40000002"
+  },
+  {
+    "username": "k",
+    "password": "k",
+    "role": "student",
+    "candidate_id": "40000011"
+  }
+]

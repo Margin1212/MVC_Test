@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Job Fair MVC</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:#0b1020;color:#e8eefc}
+    header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#121a36;border-bottom:1px solid #2a3564}
+    a{color:#9dc1ff;text-decoration:none}
+    .container{max-width:980px;margin:0 auto;padding:20px}
+    .card{background:#121a36;border:1px solid #2a3564;border-radius:12px;padding:16px;margin:12px 0}
+    .btn{display:inline-block;padding:8px 14px;border-radius:10px;border:1px solid #2a3564}
+    .btn-primary{background:#2342a0;color:white;border-color:#2342a0}
+    .btn-ghost{background:transparent}
+    .grid{display:grid;grid-template-columns: repeat(auto-fill,minmax(280px,1fr));gap:12px}
+    .flash{padding:10px;border-radius:10px;margin:10px 0}
+    .flash.success{background:#0c3b1e}
+    .flash.error{background:#5a1c1c}
+    .flash.info{background:#263a59}
+    input,select{background:#0b1020;color:#e8eefc;border:1px solid #2a3564;border-radius:8px;padding:8px;width:100%}
+    label{font-size:12px;color:#b8c7f0}
+    form{display:grid;gap:8px}
+  </style>
+  <script>
+    function attachClientTime(form){
+      const tsField=document.createElement('input');
+      tsField.type='hidden'; tsField.name='client_ts';
+      tsField.value=new Date().toISOString().slice(0,19);
+      form.appendChild(tsField);
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div><a href="{{ url_for('list_jobs') }}"><strong>Job Fair MVC</strong></a></div>
+    <nav>
+      {% if user %}
+        <span style="opacity:.7;margin-right:8px;">Hi, {{ user.username }}</span>
+        {% if user.role=='admin' %}<a class="btn btn-ghost" href="{{ url_for('admin') }}">Admin</a>{% endif %}
+        <a class="btn btn-ghost" href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a class="btn btn-ghost" href="{{ url_for('login') }}">Login</a>
+        <a class="btn btn-ghost" href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="flash {{cat}}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>ตำแหน่งงานที่เปิดรับ</h2>
+<div class="grid">
+  {% for j in jobs %}
+  <div class="card">
+    <h3 style="margin:0 0 6px">{{ j.title }}</h3>
+    <div style="font-size:12px;opacity:.8;margin-bottom:6px">
+      บริษัท: {{ j.company_name }} • หมดเขต: {{ j.deadline }} • ประเภท: {{ 'สหกิจศึกษา' if j.job_type=='internship' else 'งานปกติ' }}
+    </div>
+    <p style="opacity:.9;min-height:42px">{{ j.description }}</p>
+    <a class="btn" href="{{ url_for('job_detail', job_id=j.job_id) }}">ดูรายละเอียด / สมัคร</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

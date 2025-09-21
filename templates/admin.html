@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin • กรอกเกรด (เดโม่ auth)</h2>
+<div class="card">
+  <form method="post" style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end;">
+    <div>
+      <label>Candidate</label>
+      <select name="candidate_id">
+        {% for c in candidates %}
+          <option value="{{c.candidate_id}}">{{c.candidate_id}} — {{c.first_name}} {{c.last_name}}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label>Grade</label>
+      <input name="grade" placeholder="A, B+, ...">
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>รายการผู้สมัคร</h3>
+  <table style="width:100%;border-collapse:collapse">
+    <tr><th style="text-align:left">ID</th><th style="text-align:left">Name</th><th style="text-align:left">Status</th><th style="text-align:left">Email</th><th>Grade</th></tr>
+    {% for c in candidates %}
+      <tr style="border-top:1px solid #2a3564">
+        <td>{{c.candidate_id}}</td>
+        <td>{{c.first_name}} {{c.last_name}}</td>
+        <td>{{'กำลังศึกษา' if c.status=='studying' else 'จบแล้ว'}}</td>
+        <td>{{c.email}}</td>
+        <td style="text-align:center">{{c.get('grade','-')}}</td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

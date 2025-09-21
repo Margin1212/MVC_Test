@@ -1,0 +1,92 @@
+[
+  {
+    "job_id": "30000001",
+    "title": "Backend Engineer (Python)",
+    "description": "APIs, Flask, SQL",
+    "company_id": "10000001",
+    "deadline": "2025-10-31",
+    "is_open": true,
+    "job_type": "regular"
+  },
+  {
+    "job_id": "30000002",
+    "title": "Frontend Developer",
+    "description": "React, UI, Tailwind",
+    "company_id": "10000001",
+    "deadline": "2025-11-15",
+    "is_open": true,
+    "job_type": "regular"
+  },
+  {
+    "job_id": "30000003",
+    "title": "QA Engineer (Intern)",
+    "description": "Test automation basics",
+    "company_id": "10000001",
+    "deadline": "2025-10-15",
+    "is_open": true,
+    "job_type": "internship"
+  },
+  {
+    "job_id": "30000004",
+    "title": "Data Analyst (Intern)",
+    "description": "Pandas, dashboards",
+    "company_id": "10000001",
+    "deadline": "2025-11-01",
+    "is_open": true,
+    "job_type": "internship"
+  },
+  {
+    "job_id": "30000005",
+    "title": "DevOps Engineer",
+    "description": "CI/CD, Docker",
+    "company_id": "10000001",
+    "deadline": "2025-12-01",
+    "is_open": false,
+    "job_type": "regular"
+  },
+  {
+    "job_id": "30000006",
+    "title": "Mobile Intern (Android)",
+    "description": "Kotlin basics",
+    "company_id": "20000002",
+    "deadline": "2025-10-20",
+    "is_open": true,
+    "job_type": "internship"
+  },
+  {
+    "job_id": "30000007",
+    "title": "iOS Developer",
+    "description": "SwiftUI",
+    "company_id": "20000002",
+    "deadline": "2025-11-30",
+    "is_open": true,
+    "job_type": "regular"
+  },
+  {
+    "job_id": "30000008",
+    "title": "SRE (Intern)",
+    "description": "Observability",
+    "company_id": "20000002",
+    "deadline": "2025-10-10",
+    "is_open": true,
+    "job_type": "internship"
+  },
+  {
+    "job_id": "30000009",
+    "title": "Security Engineer",
+    "description": "Threat modeling",
+    "company_id": "20000002",
+    "deadline": "2025-12-31",
+    "is_open": true,
+    "job_type": "regular"
+  },
+  {
+    "job_id": "30000010",
+    "title": "UX Research Intern",
+    "description": "User studies",
+    "company_id": "20000002",
+    "deadline": "2025-10-25",
+    "is_open": true,
+    "job_type": "internship"
+  }
+]

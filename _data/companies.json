@@ -1,0 +1,14 @@
+[
+  {
+    "company_id": "10000001",
+    "name": "SkyGroove Co., Ltd.",
+    "email": "hr@skygroove.com",
+    "location": "Bangkok"
+  },
+  {
+    "company_id": "20000002",
+    "name": "ByteCraft Solutions",
+    "email": "jobs@bytecraft.io",
+    "location": "Chiang Mai"
+  }
+]
